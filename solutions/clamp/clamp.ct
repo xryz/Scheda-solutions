@@ -1,0 +1,13 @@
+using core.
+
+To clamp:
+  expect a as integer.
+  Set result to 0.
+  If a is less than 0:
+    Set result to 0.
+  Otherwise:
+    If a is greater than 100:
+      Set result to 100.
+    Otherwise:
+      Set result to a.
+  return result.

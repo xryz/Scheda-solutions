@@ -1,0 +1,6 @@
+using core.
+
+To add:
+  expect a as integer.
+  expect b as integer.
+  return a plus b.
