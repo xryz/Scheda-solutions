@@ -1,0 +1,13 @@
+using core.
+
+To kind:
+  expect x as integer.
+  Set result to 0.
+  If x is equal to 0:
+    Set result to 10.
+  Otherwise:
+    If x is equal to 1:
+      Set result to 20.
+    Otherwise:
+      Set result to 30.
+  return result.

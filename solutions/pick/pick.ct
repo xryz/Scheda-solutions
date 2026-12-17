@@ -1,0 +1,15 @@
+using core.
+
+To pick:
+  expect x as integer.
+  Set result to 0.
+  Set r to 0.
+  If x is equal to 1:
+    Set r to 10.
+  Otherwise:
+    If x is equal to 2:
+      Set r to 20.
+    Otherwise:
+      Set r to 30.
+  Set result to r.
+  return result.
