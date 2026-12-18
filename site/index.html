@@ -49,8 +49,8 @@ footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); co
   with the ClearText core compiler, carries the original source hash it was lifted from, and
   passes a set of test vectors. Add yours with a pull request.</p>
   <div class="stats">
-    <div class="stat"><b>23</b><span>solutions</span></div>
-    <div class="stat"><b>92</b><span>verified test vectors</span></div>
+    <div class="stat"><b>26</b><span>solutions</span></div>
+    <div class="stat"><b>101</b><span>verified test vectors</span></div>
     <div class="stat"><b>0</b><span>hand edits after lift</span></div>
   </div>
 </header>
@@ -330,6 +330,24 @@ To kind:
         <div class="meta" style="margin-top:10px">sample vectors <code>[[-1, 30], [0, 10], [1, 20]]</code></div>
       </article>
 
+      <article class="card" id="make_point">
+        <h3>make_point</h3>
+        <div class="meta"><span class="sig">struct Point make_point(int a)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 e59ae1e6dbd9…</div>
+        <pre>using core.
+using reverse.
+
+To make point:
+  expect a as integer.
+  Set p to {&quot;x&quot;: 0, &quot;y&quot;: 0}.
+  Set p to map put using p and &quot;x&quot; and a.
+  Set tmp_1 to a times 2.
+  Set p to map put using p and &quot;y&quot; and tmp_1.
+  return p.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[3, {&quot;x&quot;: 3, &quot;y&quot;: 6}], [0, {&quot;x&quot;: 0, &quot;y&quot;: 0}], [-2, {&quot;x&quot;: -2, &quot;y&quot;: -4}]]</code></div>
+      </article>
+
       <article class="card" id="mix">
         <h3>mix</h3>
         <div class="meta"><span class="sig">uint mix(uint a, uint b)</span>
@@ -400,6 +418,19 @@ To pick:
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 30], [1, 10], [2, 20]]</code></div>
       </article>
 
+      <article class="card" id="point_sum">
+        <h3>point_sum</h3>
+        <div class="meta"><span class="sig">int point_sum(struct Point p)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 fdf6907306e8…</div>
+        <pre>using core.
+
+To point sum:
+  expect p as object.
+  return p[&quot;x&quot;] plus p[&quot;y&quot;].</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[{&quot;x&quot;: 2, &quot;y&quot;: 5}, 7], [{&quot;x&quot;: 0, &quot;y&quot;: 0}, 0], [{&quot;x&quot;: -3, &quot;y&quot;: 8}, 5]]</code></div>
+      </article>
+
       <article class="card" id="ptr_swap_sum">
         <h3>ptr_swap_sum</h3>
         <div class="meta"><span class="sig">int ptr_swap_sum(int a, int b)</span>
@@ -465,6 +496,26 @@ To sum:
   Set result to acc.
   return result.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0], [1, 0], [5, 10]]</code></div>
+      </article>
+
+      <article class="card" id="sum_fields">
+        <h3>sum_fields</h3>
+        <div class="meta"><span class="sig">int sum_fields(int a, int b)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 673e3d686fad…</div>
+        <pre>using core.
+using reverse.
+
+To sum fields:
+  expect a as integer.
+  expect b as integer.
+  Set p to {&quot;x&quot;: 0, &quot;y&quot;: 0}.
+  Set p to map put using p and &quot;x&quot; and a.
+  Set p to map put using p and &quot;y&quot; and b.
+  Set tmp_1 to p[&quot;x&quot;] plus 1.
+  Set p to map put using p and &quot;x&quot; and tmp_1.
+  return p[&quot;x&quot;] plus p[&quot;y&quot;].</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 1], [2, 3, 6], [-4, 10, 7]]</code></div>
       </article>
 
       <article class="card" id="sum_pt">

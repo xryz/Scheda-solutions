@@ -1,0 +1,10 @@
+using core.
+using reverse.
+
+To make point:
+  expect a as integer.
+  Set p to {"x": 0, "y": 0}.
+  Set p to map put using p and "x" and a.
+  Set tmp_1 to a times 2.
+  Set p to map put using p and "y" and tmp_1.
+  return p.

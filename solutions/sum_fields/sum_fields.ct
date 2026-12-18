@@ -1,0 +1,12 @@
+using core.
+using reverse.
+
+To sum fields:
+  expect a as integer.
+  expect b as integer.
+  Set p to {"x": 0, "y": 0}.
+  Set p to map put using p and "x" and a.
+  Set p to map put using p and "y" and b.
+  Set tmp_1 to p["x"] plus 1.
+  Set p to map put using p and "x" and tmp_1.
+  return p["x"] plus p["y"].

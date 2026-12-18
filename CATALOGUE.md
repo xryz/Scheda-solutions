@@ -15,12 +15,15 @@
 | idiv | `int idiv(int a, int b)` | examples/div.c | 4 |
 | imod | `int imod(int a, int b)` | examples/mod.c | 4 |
 | kind | `int kind(int x)` | examples/switch.c | 4 |
+| make_point | `struct Point make_point(int a)` | examples/structret.c | 3 |
 | mix | `uint mix(uint a, uint b)` | examples/bits.c | 4 |
 | narrow | `int narrow(uint a)` | examples/cast.c | 4 |
 | pick | `int pick(int x)` | examples/switchbreak.c | 4 |
+| point_sum | `int point_sum(struct Point p)` | examples/structparam.c | 3 |
 | ptr_swap_sum | `int ptr_swap_sum(int a, int b)` | examples/pointer.c | 3 |
 | skip_three | `int skip_three(int n)` | examples/continue.c | 4 |
 | sum | `int sum(int n)` | examples/forloop.c | 5 |
+| sum_fields | `int sum_fields(int a, int b)` | examples/struct.c | 3 |
 | sum_pt | `int sum_pt(int a)` | examples/initlist.c | 3 |
 | toi | `int toi(double x)` | examples/castfloat.c | 4 |
 | via_param_addr | `int via_param_addr(int a)` | examples/pointeraddr.c | 3 |
