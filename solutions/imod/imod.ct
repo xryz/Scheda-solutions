@@ -1,0 +1,8 @@
+using core.
+using reverse.
+
+To imod:
+  expect a as integer.
+  expect b as integer.
+  Set tmp_1 to remainder using a and b.
+  return tmp_1.

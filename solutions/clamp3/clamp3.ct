@@ -1,0 +1,16 @@
+using core.
+
+To clamp3:
+  expect a as integer.
+  Set tmp_1 to 0.
+  If a is greater than 100:
+    Set tmp_1 to 100.
+  Otherwise:
+    Set tmp_2 to 0.
+    If a is less than 0:
+      Set tmp_2 to 0.
+    Otherwise:
+      Set tmp_2 to a.
+    Set tmp_1 to tmp_2.
+  Set m to tmp_1.
+  return m.

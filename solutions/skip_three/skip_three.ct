@@ -1,0 +1,13 @@
+using core.
+
+To skip three:
+  expect n as integer.
+  Set i to 0.
+  Set sum to 0.
+  Repeat while i is less than n:
+    If i is equal to 3:
+      Set i to i plus 1.
+      continue.
+    Set sum to sum plus i.
+    Set i to i plus 1.
+  return sum.

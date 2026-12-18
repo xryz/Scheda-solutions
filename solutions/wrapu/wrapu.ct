@@ -1,0 +1,9 @@
+using core.
+using reverse.
+
+To wrapu:
+  expect a as integer.
+  Set a to wrap unsigned using a and 32.
+  Set tmp_1 to a plus 1.
+  Set tmp_2 to wrap unsigned using tmp_1 and 32.
+  return tmp_2.

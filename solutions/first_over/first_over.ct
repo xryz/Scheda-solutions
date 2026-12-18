@@ -1,0 +1,12 @@
+using core.
+using reverse.
+
+To first over:
+  expect n as integer.
+  Set i to 0.
+  Repeat while i is less than 100:
+    Set tmp_1 to at least using i and n.
+    If tmp_1:
+      break.
+    Set i to i plus 1.
+  return i.

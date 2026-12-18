@@ -49,8 +49,8 @@ footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); co
   with the ClearText core compiler, carries the original source hash it was lifted from, and
   passes a set of test vectors. Add yours with a pull request.</p>
   <div class="stats">
-    <div class="stat"><b>5</b><span>solutions</span></div>
-    <div class="stat"><b>24</b><span>verified test vectors</span></div>
+    <div class="stat"><b>23</b><span>solutions</span></div>
+    <div class="stat"><b>92</b><span>verified test vectors</span></div>
     <div class="stat"><b>0</b><span>hand edits after lift</span></div>
   </div>
 </header>
@@ -71,6 +71,84 @@ To add:
   expect b as integer.
   return a plus b.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 0], [2, 3, 5], [-7, 10, 3]]</code></div>
+      </article>
+
+      <article class="card" id="arr_sum">
+        <h3>arr_sum</h3>
+        <div class="meta"><span class="sig">int arr_sum(int a, int b)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 12851d3e17ad…</div>
+        <pre>using core.
+using reverse.
+
+To arr sum:
+  expect a as integer.
+  expect b as integer.
+  Set result to 0.
+  Set xs to [0, 0, 0, 0].
+  Set xs to put item using xs and 0 and a.
+  Set xs to put item using xs and 1 and b.
+  Set tmp_1 to a plus b.
+  Set xs to put item using xs and 2 and tmp_1.
+  Set xs to put item using xs and 3 and 2.
+  Set s to 0.
+  Set i to 0.
+  Repeat while i is less than 4:
+    Set tmp_2 to item at using xs and i.
+    Set s to s plus tmp_2.
+    Set i to i plus 1.
+  Set result to s.
+  return result.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 2], [1, 2, 8], [-3, 5, 6]]</code></div>
+      </article>
+
+      <article class="card" id="both">
+        <h3>both</h3>
+        <div class="meta"><span class="sig">int both(int a, int b)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 dda634499b6f…</div>
+        <pre>using core.
+using reverse.
+
+To both:
+  expect a as integer.
+  expect b as integer.
+  Set tmp_1 to differs using a and 0.
+  Set tmp_2 to differs using b and 0.
+  Set tmp_3 to conjunction using tmp_1 and tmp_2.
+  Set tmp_4 to integer from boolean using tmp_3.
+  return tmp_4.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 0], [1, 0, 0], [2, 3, 1]]</code></div>
+      </article>
+
+      <article class="card" id="check_null">
+        <h3>check_null</h3>
+        <div class="meta"><span class="sig">int check_null(int a)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 44fc535089b6…</div>
+        <pre>using core.
+using reverse.
+
+To check null:
+  expect a as integer.
+  Set a to {&quot;v&quot;: a}.
+  Set result to 0.
+  Set p to nil.
+  Set q to nil.
+  Set p to nil.
+  Set q to a.
+  Set tmp_1 to same cell using p and nil.
+  If tmp_1:
+    Set result to 1.
+  Otherwise:
+    Set tmp_2 to same cell using q and nil.
+    Set tmp_3 to negate using tmp_2.
+    If tmp_3:
+      Set result to 2.
+    Otherwise:
+      Set result to 3.
+  return result.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 1], [5, 1], [-3, 1]]</code></div>
       </article>
 
       <article class="card" id="clamp">
@@ -94,6 +172,143 @@ To clamp:
         <div class="meta" style="margin-top:10px">sample vectors <code>[[-5, 0], [0, 0], [50, 50]]</code></div>
       </article>
 
+      <article class="card" id="clamp3">
+        <h3>clamp3</h3>
+        <div class="meta"><span class="sig">int clamp3(int a)</span>
+          &nbsp;·&nbsp; 5 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 fcbcb42225f3…</div>
+        <pre>using core.
+
+To clamp3:
+  expect a as integer.
+  Set tmp_1 to 0.
+  If a is greater than 100:
+    Set tmp_1 to 100.
+  Otherwise:
+    Set tmp_2 to 0.
+    If a is less than 0:
+      Set tmp_2 to 0.
+    Otherwise:
+      Set tmp_2 to a.
+    Set tmp_1 to tmp_2.
+  Set m to tmp_1.
+  return m.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[-5, 0], [0, 0], [43, 43]]</code></div>
+      </article>
+
+      <article class="card" id="countdown">
+        <h3>countdown</h3>
+        <div class="meta"><span class="sig">int countdown(int n)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 818b36900ea1…</div>
+        <pre>using core.
+
+To countdown:
+  expect n as integer.
+  Set c to 0.
+  Repeat while true:
+    Set c to c plus 1.
+    Set n to n minus 1.
+    If n is greater than 0:
+      continue.
+    break.
+  return c.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[1, 1], [3, 3], [0, 1]]</code></div>
+      </article>
+
+      <article class="card" id="f">
+        <h3>f</h3>
+        <div class="meta"><span class="sig">int f(int a)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 82e81d39f459…</div>
+        <pre>using core.
+using reverse.
+
+To f:
+  expect a as integer.
+  Set p to {&quot;x&quot;: 0, &quot;y&quot;: 0}.
+  Set p to map put using p and &quot;y&quot; and a.
+  Set p to map put using p and &quot;x&quot; and 3.
+  Set xs to [0, 0, 0, 0].
+  Set xs to put item using xs and 2 and a.
+  Set xs to put item using xs and 0 and 1.
+  Set tmp_1 to item at using xs and 0.
+  Set tmp_2 to item at using xs and 2.
+  Set tmp_3 to item at using xs and 1.
+  Set tmp_4 to item at using xs and 3.
+  return p[&quot;x&quot;] plus p[&quot;y&quot;] plus tmp_1 plus tmp_2 plus tmp_3 plus tmp_4.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 4], [5, 14], [-2, 0]]</code></div>
+      </article>
+
+      <article class="card" id="fact">
+        <h3>fact</h3>
+        <div class="meta"><span class="sig">int fact(int n)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 b97f15db67bc…</div>
+        <pre>using core.
+
+To fact:
+  expect n as integer.
+  Set acc to 1.
+  Repeat while n is greater than 1:
+    Set acc to acc times n.
+    Set n to n minus 1.
+  return acc.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 1], [1, 1], [5, 120]]</code></div>
+      </article>
+
+      <article class="card" id="first_over">
+        <h3>first_over</h3>
+        <div class="meta"><span class="sig">int first_over(int n)</span>
+          &nbsp;·&nbsp; 5 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 9419c892c0af…</div>
+        <pre>using core.
+using reverse.
+
+To first over:
+  expect n as integer.
+  Set i to 0.
+  Repeat while i is less than 100:
+    Set tmp_1 to at least using i and n.
+    If tmp_1:
+      break.
+    Set i to i plus 1.
+  return i.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0], [1, 1], [5, 5]]</code></div>
+      </article>
+
+      <article class="card" id="idiv">
+        <h3>idiv</h3>
+        <div class="meta"><span class="sig">int idiv(int a, int b)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 5a7e319e8d9e…</div>
+        <pre>using core.
+using reverse.
+
+To idiv:
+  expect a as integer.
+  expect b as integer.
+  Set tmp_1 to integer divide using a and b.
+  return tmp_1.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[7, 2, 3], [-7, 2, -3], [7, -2, -3]]</code></div>
+      </article>
+
+      <article class="card" id="imod">
+        <h3>imod</h3>
+        <div class="meta"><span class="sig">int imod(int a, int b)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 86193a1277b4…</div>
+        <pre>using core.
+using reverse.
+
+To imod:
+  expect a as integer.
+  expect b as integer.
+  Set tmp_1 to remainder using a and b.
+  return tmp_1.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[7, 3, 1], [-7, 3, -1], [7, -3, 1]]</code></div>
+      </article>
+
       <article class="card" id="kind">
         <h3>kind</h3>
         <div class="meta"><span class="sig">int kind(int x)</span>
@@ -113,6 +328,53 @@ To kind:
       Set result to 30.
   return result.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[-1, 30], [0, 10], [1, 20]]</code></div>
+      </article>
+
+      <article class="card" id="mix">
+        <h3>mix</h3>
+        <div class="meta"><span class="sig">uint mix(uint a, uint b)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 1620f8dbcc68…</div>
+        <pre>using core.
+using reverse.
+
+To mix:
+  expect a as integer.
+  expect b as integer.
+  Set a to wrap unsigned using a and 32.
+  Set b to wrap unsigned using b and 32.
+  Set tmp_3 to shift left using a and 3.
+  Set tmp_4 to wrap unsigned using tmp_3 and 32.
+  Set tmp_2 to tmp_4.
+  Set tmp_6 to shift right using b and 2.
+  Set tmp_7 to wrap unsigned using tmp_6 and 32.
+  Set tmp_5 to tmp_7.
+  Set tmp_8 to bitwise xor using tmp_2 and tmp_5.
+  Set tmp_9 to wrap unsigned using tmp_8 and 32.
+  Set tmp_1 to tmp_9.
+  Set tmp_11 to bitwise and using a and b.
+  Set tmp_12 to wrap unsigned using tmp_11 and 32.
+  Set tmp_10 to tmp_12.
+  Set tmp_13 to bitwise or using tmp_1 and tmp_10.
+  Set tmp_14 to wrap unsigned using tmp_13 and 32.
+  return tmp_14.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 0], [1, 0, 8], [5, 6, 45]]</code></div>
+      </article>
+
+      <article class="card" id="narrow">
+        <h3>narrow</h3>
+        <div class="meta"><span class="sig">int narrow(uint a)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 9cb2ba059e03…</div>
+        <pre>using core.
+using reverse.
+
+To narrow:
+  expect a as integer.
+  Set a to wrap unsigned using a and 32.
+  Set tmp_1 to wrap unsigned using a and 8.
+  return tmp_1.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[255, 255], [256, 0], [300, 44]]</code></div>
       </article>
 
       <article class="card" id="pick">
@@ -138,6 +400,53 @@ To pick:
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 30], [1, 10], [2, 20]]</code></div>
       </article>
 
+      <article class="card" id="ptr_swap_sum">
+        <h3>ptr_swap_sum</h3>
+        <div class="meta"><span class="sig">int ptr_swap_sum(int a, int b)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 46d466a4f967…</div>
+        <pre>using core.
+using reverse.
+
+To ptr swap sum:
+  expect a as integer.
+  expect b as integer.
+  Set x to {&quot;v&quot;: 0}.
+  Set x to set cell using x and a.
+  Set y to {&quot;v&quot;: 0}.
+  Set y to set cell using y and b.
+  Set p to nil.
+  Set q to nil.
+  Set p to x.
+  Set q to y.
+  Set tmp_1 to p[&quot;v&quot;] plus q[&quot;v&quot;].
+  Set p to set cell using p and tmp_1.
+  Set q to set cell using q and 5.
+  return x[&quot;v&quot;] plus y[&quot;v&quot;].</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 5], [2, 3, 10], [-4, 1, 2]]</code></div>
+      </article>
+
+      <article class="card" id="skip_three">
+        <h3>skip_three</h3>
+        <div class="meta"><span class="sig">int skip_three(int n)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 8d54e08f52c2…</div>
+        <pre>using core.
+
+To skip three:
+  expect n as integer.
+  Set i to 0.
+  Set sum to 0.
+  Repeat while i is less than n:
+    If i is equal to 3:
+      Set i to i plus 1.
+      continue.
+    Set sum to sum plus i.
+    Set i to i plus 1.
+  return sum.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0], [3, 3], [5, 7]]</code></div>
+      </article>
+
       <article class="card" id="sum">
         <h3>sum</h3>
         <div class="meta"><span class="sig">int sum(int n)</span>
@@ -156,6 +465,80 @@ To sum:
   Set result to acc.
   return result.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0], [1, 0], [5, 10]]</code></div>
+      </article>
+
+      <article class="card" id="sum_pt">
+        <h3>sum_pt</h3>
+        <div class="meta"><span class="sig">int sum_pt(int a)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 26f6c499d6dc…</div>
+        <pre>using core.
+using reverse.
+
+To sum pt:
+  expect a as integer.
+  Set p to {&quot;x&quot;: 0, &quot;y&quot;: 0}.
+  Set p to map put using p and &quot;x&quot; and a.
+  Set p to map put using p and &quot;y&quot; and 2.
+  Set xs to [0, 0, 0].
+  Set xs to put item using xs and 0 and 1.
+  Set xs to put item using xs and 1 and 2.
+  Set xs to put item using xs and 2 and 3.
+  Set tmp_1 to item at using xs and 0.
+  Set tmp_2 to item at using xs and 1.
+  Set tmp_3 to item at using xs and 2.
+  return p[&quot;x&quot;] plus p[&quot;y&quot;] plus tmp_1 plus tmp_2 plus tmp_3.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 8], [4, 12], [-3, 5]]</code></div>
+      </article>
+
+      <article class="card" id="toi">
+        <h3>toi</h3>
+        <div class="meta"><span class="sig">int toi(double x)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 fcb65cc4af17…</div>
+        <pre>using core.
+using reverse.
+
+To toi:
+  expect x as number.
+  Set tmp_1 to integer from number using x.
+  Set tmp_2 to wrap signed using tmp_1 and 32.
+  return tmp_2.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[2.9, 2], [-2.9, -2], [0.5, 0]]</code></div>
+      </article>
+
+      <article class="card" id="via_param_addr">
+        <h3>via_param_addr</h3>
+        <div class="meta"><span class="sig">int via_param_addr(int a)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 44e0ed0815ec…</div>
+        <pre>using core.
+using reverse.
+
+To via param addr:
+  expect a as integer.
+  Set a to {&quot;v&quot;: a}.
+  Set p to a.
+  Set p to set cell using p and 5.
+  return a[&quot;v&quot;].</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 5], [7, 5], [-3, 5]]</code></div>
+      </article>
+
+      <article class="card" id="wrapu">
+        <h3>wrapu</h3>
+        <div class="meta"><span class="sig">uint wrapu(uint a)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 b60087372ca0…</div>
+        <pre>using core.
+using reverse.
+
+To wrapu:
+  expect a as integer.
+  Set a to wrap unsigned using a and 32.
+  Set tmp_1 to a plus 1.
+  Set tmp_2 to wrap unsigned using tmp_1 and 32.
+  return tmp_2.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 1], [255, 256], [100, 101]]</code></div>
       </article>
 </div>
 

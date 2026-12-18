@@ -1,0 +1,9 @@
+using core.
+
+To fact:
+  expect n as integer.
+  Set acc to 1.
+  Repeat while n is greater than 1:
+    Set acc to acc times n.
+    Set n to n minus 1.
+  return acc.

@@ -1,0 +1,18 @@
+using core.
+using reverse.
+
+To ptr swap sum:
+  expect a as integer.
+  expect b as integer.
+  Set x to {"v": 0}.
+  Set x to set cell using x and a.
+  Set y to {"v": 0}.
+  Set y to set cell using y and b.
+  Set p to nil.
+  Set q to nil.
+  Set p to x.
+  Set q to y.
+  Set tmp_1 to p["v"] plus q["v"].
+  Set p to set cell using p and tmp_1.
+  Set q to set cell using q and 5.
+  return x["v"] plus y["v"].

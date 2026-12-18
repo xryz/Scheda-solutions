@@ -1,0 +1,9 @@
+using core.
+using reverse.
+
+To via param addr:
+  expect a as integer.
+  Set a to {"v": a}.
+  Set p to a.
+  Set p to set cell using p and 5.
+  return a["v"].

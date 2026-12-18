@@ -1,0 +1,22 @@
+using core.
+using reverse.
+
+To check null:
+  expect a as integer.
+  Set a to {"v": a}.
+  Set result to 0.
+  Set p to nil.
+  Set q to nil.
+  Set p to nil.
+  Set q to a.
+  Set tmp_1 to same cell using p and nil.
+  If tmp_1:
+    Set result to 1.
+  Otherwise:
+    Set tmp_2 to same cell using q and nil.
+    Set tmp_3 to negate using tmp_2.
+    If tmp_3:
+      Set result to 2.
+    Otherwise:
+      Set result to 3.
+  return result.

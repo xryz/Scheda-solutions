@@ -1,0 +1,23 @@
+using core.
+using reverse.
+
+To mix:
+  expect a as integer.
+  expect b as integer.
+  Set a to wrap unsigned using a and 32.
+  Set b to wrap unsigned using b and 32.
+  Set tmp_3 to shift left using a and 3.
+  Set tmp_4 to wrap unsigned using tmp_3 and 32.
+  Set tmp_2 to tmp_4.
+  Set tmp_6 to shift right using b and 2.
+  Set tmp_7 to wrap unsigned using tmp_6 and 32.
+  Set tmp_5 to tmp_7.
+  Set tmp_8 to bitwise xor using tmp_2 and tmp_5.
+  Set tmp_9 to wrap unsigned using tmp_8 and 32.
+  Set tmp_1 to tmp_9.
+  Set tmp_11 to bitwise and using a and b.
+  Set tmp_12 to wrap unsigned using tmp_11 and 32.
+  Set tmp_10 to tmp_12.
+  Set tmp_13 to bitwise or using tmp_1 and tmp_10.
+  Set tmp_14 to wrap unsigned using tmp_13 and 32.
+  return tmp_14.

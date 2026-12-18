@@ -1,0 +1,16 @@
+using core.
+using reverse.
+
+To sum pt:
+  expect a as integer.
+  Set p to {"x": 0, "y": 0}.
+  Set p to map put using p and "x" and a.
+  Set p to map put using p and "y" and 2.
+  Set xs to [0, 0, 0].
+  Set xs to put item using xs and 0 and 1.
+  Set xs to put item using xs and 1 and 2.
+  Set xs to put item using xs and 2 and 3.
+  Set tmp_1 to item at using xs and 0.
+  Set tmp_2 to item at using xs and 1.
+  Set tmp_3 to item at using xs and 2.
+  return p["x"] plus p["y"] plus tmp_1 plus tmp_2 plus tmp_3.

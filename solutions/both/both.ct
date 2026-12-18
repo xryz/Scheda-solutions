@@ -1,0 +1,11 @@
+using core.
+using reverse.
+
+To both:
+  expect a as integer.
+  expect b as integer.
+  Set tmp_1 to differs using a and 0.
+  Set tmp_2 to differs using b and 0.
+  Set tmp_3 to conjunction using tmp_1 and tmp_2.
+  Set tmp_4 to integer from boolean using tmp_3.
+  return tmp_4.

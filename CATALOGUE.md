@@ -3,9 +3,29 @@
 | solution | signature | source | tests |
 |---|---|---|---|
 | add | `int add(int a, int b)` | examples/add.c | 5 |
+| arr_sum | `int arr_sum(int a, int b)` | examples/arrays.c | 4 |
+| both | `int both(int a, int b)` | examples/logic.c | 4 |
+| check_null | `int check_null(int a)` | examples/nullptr.c | 3 |
 | clamp | `int clamp(int a)` | examples/ifelse.c | 6 |
+| clamp3 | `int clamp3(int a)` | examples/ternary.c | 5 |
+| countdown | `int countdown(int n)` | examples/dowhile.c | 4 |
+| f | `int f(int a)` | examples/initdesig.c | 3 |
+| fact | `int fact(int n)` | examples/fact.c | 4 |
+| first_over | `int first_over(int n)` | examples/break.c | 5 |
+| idiv | `int idiv(int a, int b)` | examples/div.c | 4 |
+| imod | `int imod(int a, int b)` | examples/mod.c | 4 |
 | kind | `int kind(int x)` | examples/switch.c | 4 |
+| mix | `uint mix(uint a, uint b)` | examples/bits.c | 4 |
+| narrow | `int narrow(uint a)` | examples/cast.c | 4 |
 | pick | `int pick(int x)` | examples/switchbreak.c | 4 |
+| ptr_swap_sum | `int ptr_swap_sum(int a, int b)` | examples/pointer.c | 3 |
+| skip_three | `int skip_three(int n)` | examples/continue.c | 4 |
 | sum | `int sum(int n)` | examples/forloop.c | 5 |
+| sum_pt | `int sum_pt(int a)` | examples/initlist.c | 3 |
+| toi | `int toi(double x)` | examples/castfloat.c | 4 |
+| via_param_addr | `int via_param_addr(int a)` | examples/pointeraddr.c | 3 |
+| wrapu | `uint wrapu(uint a)` | examples/wrapu.c | 3 |
 
 Each entry lives in `solutions/<name>/`: `<name>.ct`, `PROVENANCE.md`, `tests.json`.
+
+Showcase: `site/index.html` (run `python3 showcase.py` to rebuild).

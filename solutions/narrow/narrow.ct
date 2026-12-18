@@ -1,0 +1,8 @@
+using core.
+using reverse.
+
+To narrow:
+  expect a as integer.
+  Set a to wrap unsigned using a and 32.
+  Set tmp_1 to wrap unsigned using a and 8.
+  return tmp_1.

@@ -1,0 +1,21 @@
+using core.
+using reverse.
+
+To arr sum:
+  expect a as integer.
+  expect b as integer.
+  Set result to 0.
+  Set xs to [0, 0, 0, 0].
+  Set xs to put item using xs and 0 and a.
+  Set xs to put item using xs and 1 and b.
+  Set tmp_1 to a plus b.
+  Set xs to put item using xs and 2 and tmp_1.
+  Set xs to put item using xs and 3 and 2.
+  Set s to 0.
+  Set i to 0.
+  Repeat while i is less than 4:
+    Set tmp_2 to item at using xs and i.
+    Set s to s plus tmp_2.
+    Set i to i plus 1.
+  Set result to s.
+  return result.

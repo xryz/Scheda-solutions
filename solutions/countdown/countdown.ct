@@ -1,0 +1,12 @@
+using core.
+
+To countdown:
+  expect n as integer.
+  Set c to 0.
+  Repeat while true:
+    Set c to c plus 1.
+    Set n to n minus 1.
+    If n is greater than 0:
+      continue.
+    break.
+  return c.

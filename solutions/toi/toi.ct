@@ -1,0 +1,8 @@
+using core.
+using reverse.
+
+To toi:
+  expect x as number.
+  Set tmp_1 to integer from number using x.
+  Set tmp_2 to wrap signed using tmp_1 and 32.
+  return tmp_2.
