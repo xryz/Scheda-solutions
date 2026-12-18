@@ -1,0 +1,12 @@
+using core.
+
+To sum:
+  expect n as integer.
+  Set result to 0.
+  Set acc to 0.
+  Set i to 0.
+  Repeat while i is less than n:
+    Set acc to acc plus i.
+    Set i to i plus 1.
+  Set result to acc.
+  return result.
