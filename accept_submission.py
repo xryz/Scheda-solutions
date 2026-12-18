@@ -8,7 +8,7 @@ Checks:
   - directory contains <slug>.ct, PROVENANCE.md, tests.json
   - <slug>.ct compiles with the ClearText core compiler
   - compiled module exposes a function named <slug>
-  - every tests.json row [args..., expected] matches
+  - every tests.json row ([args..., expected] or {"args", "expect", "mutate"}) matches
   - PROVENANCE.md records where the solution came from
 
 With --apply the folder moves to solutions/<slug>/ (refusing to overwrite an
@@ -25,7 +25,7 @@ from typing import NoReturn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from verify import compile_ct  # noqa: E402
+from verify import check_row, compile_ct  # noqa: E402
 
 SOLUTIONS = os.path.join(HERE, "solutions")
 
@@ -62,12 +62,15 @@ def validate(folder: str) -> tuple[str, int]:
         fail(f"compiled module has no function named {slug!r} (functions: {sorted(k for k, v in ns.items() if callable(v) and not k.startswith('_'))})")
     passed = 0
     for row in rows:
-        if not isinstance(row, list) or len(row) < 1:
+        if isinstance(row, dict):
+            if not isinstance(row.get("args", []), list):
+                fail(f"bad test row: {row!r}")
+        elif not isinstance(row, list) or len(row) < 1:
             fail(f"bad test row: {row!r}")
-        args, expected = row[:-1], row[-1]
-        got = fn(*args)
-        if got != expected:
-            fail(f"{slug}{tuple(args)}: expected {expected!r}, got {got!r}")
+        ok, msg = check_row(fn, row)
+        if not ok:
+            args = row.get("args", []) if isinstance(row, dict) else row[:-1]
+            fail(f"{slug}{tuple(args)}: {msg}")
         passed += 1
     return slug, passed
 

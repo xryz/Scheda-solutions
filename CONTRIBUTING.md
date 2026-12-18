@@ -2,7 +2,9 @@
 
 1. Copy `submissions/template/` to `submissions/<slug>/` and rename the `.ct` to `<slug>.ct`.
 2. The ClearText function must be named the same as the folder (`To <slug>:`).
-3. Fill in `PROVENANCE.md` and `tests.json` (`[[args..., expected], ...]`).
+3. Fill in `PROVENANCE.md` and `tests.json`. Rows are `[args..., expected]`, or objects
+   `{"args": [...], "expect": ..., "mutate": [[index, expected_arg], ...]}` when a pointer/cell
+   argument is mutated in place.
 4. Run `python3 accept_submission.py submissions/<slug>` — fix anything it reports.
 5. Run `python3 accept_submission.py submissions/<slug> --apply` and `python3 verify.py`.
 6. Rebuild and preview the showcase with `python3 showcase.py` (writes `site/index.html`).

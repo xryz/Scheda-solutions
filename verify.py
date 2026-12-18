@@ -29,6 +29,30 @@ def compile_ct(ct_path: str) -> str:
     return r.stdout
 
 
+def check_row(fn, row) -> tuple[bool, str]:
+    """Run one test row.
+
+    List row:      [args..., expected]
+    Object row:    {"args": [...], "expect": expected, "mutate": [[index, value], ...]}
+    The object form lets pointer/cell solutions assert a mutated argument as well as the
+    return value (expect may be omitted when only mutation matters).
+    """
+    if isinstance(row, dict):
+        args = list(row.get("args", []))
+        got = fn(*args)
+        if "expect" in row and got != row["expect"]:
+            return False, f"expected {row['expect']!r}, got {got!r}"
+        for idx, value in row.get("mutate", []):
+            if args[idx] != value:
+                return False, f"argument {idx}: expected {value!r}, got {args[idx]!r}"
+        return True, ""
+    args, expected = row[:-1], row[-1]
+    got = fn(*args)
+    if got != expected:
+        return False, f"expected {expected!r}, got {got!r}"
+    return True, ""
+
+
 def check_dir(d: str) -> tuple[int, int]:
     name = os.path.basename(d)
     ct_path = os.path.join(d, f"{name}.ct")
@@ -40,13 +64,13 @@ def check_dir(d: str) -> tuple[int, int]:
         rows = json.load(fh)
     passed = failed = 0
     for row in rows:
-        args, expected = row[:-1], row[-1]
-        got = fn(*args)
-        if got == expected:
+        ok, msg = check_row(fn, row)
+        if ok:
             passed += 1
         else:
             failed += 1
-            print(f"  FAIL {name}{tuple(args)}: expected {expected!r}, got {got!r}")
+            args = row.get("args", []) if isinstance(row, dict) else row[:-1]
+            print(f"  FAIL {name}{tuple(args)}: {msg}")
     return passed, failed
 
 

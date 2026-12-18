@@ -3,8 +3,10 @@
 | solution | signature | source | tests |
 |---|---|---|---|
 | add | `int add(int a, int b)` | examples/add.c | 5 |
+| add_to | `int add_to(int* p, int v)` | examples/pointerparam2.c | 3 |
 | arr_sum | `int arr_sum(int a, int b)` | examples/arrays.c | 4 |
 | both | `int both(int a, int b)` | examples/logic.c | 4 |
+| bump | `void bump(int* p)` | examples/pointerparam.c | 3 |
 | check_null | `int check_null(int a)` | examples/nullptr.c | 3 |
 | clamp | `int clamp(int a)` | examples/ifelse.c | 6 |
 | clamp3 | `int clamp3(int a)` | examples/ternary.c | 5 |

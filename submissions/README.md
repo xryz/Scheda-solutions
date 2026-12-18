@@ -6,7 +6,7 @@ Drop your solution here as `submissions/<slug>/`:
 submissions/<slug>/
   <slug>.ct        # ClearText source; the function must be named <slug>
   PROVENANCE.md    # where it came from (original source + hash) or "written from scratch" + what it does
-  tests.json       # [[args..., expected], ...] vectors
+  tests.json       # [[args..., expected], ...] or {"args","expect","mutate"} object rows for cell mutation
 ```
 
 A copy-paste starting point lives in `submissions/template/`.

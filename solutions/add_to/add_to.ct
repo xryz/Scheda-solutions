@@ -1,0 +1,9 @@
+using core.
+using reverse.
+
+To add to:
+  expect p as object.
+  expect v as integer.
+  Set tmp_1 to p["v"] plus v.
+  Set p to set cell using p and tmp_1.
+  return p["v"].

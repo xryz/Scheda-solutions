@@ -1,0 +1,1 @@
+[{"args": [{"v": 4}], "expect": 0, "mutate": [[0, {"v": 5}]]}, {"args": [{"v": 0}], "expect": 0, "mutate": [[0, {"v": 1}]]}, {"args": [{"v": -2}], "expect": 0, "mutate": [[0, {"v": -1}]]}]

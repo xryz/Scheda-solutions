@@ -1,0 +1,8 @@
+using core.
+using reverse.
+
+To bump:
+  expect p as object.
+  Set tmp_1 to p["v"] plus 1.
+  Set p to set cell using p and tmp_1.
+  return 0.

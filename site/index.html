@@ -49,8 +49,8 @@ footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); co
   with the ClearText core compiler, carries the original source hash it was lifted from, and
   passes a set of test vectors. Add yours with a pull request.</p>
   <div class="stats">
-    <div class="stat"><b>26</b><span>solutions</span></div>
-    <div class="stat"><b>101</b><span>verified test vectors</span></div>
+    <div class="stat"><b>28</b><span>solutions</span></div>
+    <div class="stat"><b>107</b><span>verified test vectors</span></div>
     <div class="stat"><b>0</b><span>hand edits after lift</span></div>
   </div>
 </header>
@@ -71,6 +71,23 @@ To add:
   expect b as integer.
   return a plus b.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 0], [2, 3, 5], [-7, 10, 3]]</code></div>
+      </article>
+
+      <article class="card" id="add_to">
+        <h3>add_to</h3>
+        <div class="meta"><span class="sig">int add_to(int* p, int v)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 940f99f50d70…</div>
+        <pre>using core.
+using reverse.
+
+To add to:
+  expect p as object.
+  expect v as integer.
+  Set tmp_1 to p[&quot;v&quot;] plus v.
+  Set p to set cell using p and tmp_1.
+  return p[&quot;v&quot;].</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[{&quot;args&quot;: [{&quot;v&quot;: 10}, 7], &quot;expect&quot;: 17, &quot;mutate&quot;: [[0, {&quot;v&quot;: 17}]]}, {&quot;args&quot;: [{&quot;v&quot;: 0}, 5], &quot;expect&quot;: 5, &quot;mutate&quot;: [[0, {&quot;v&quot;: 5}]]}, {&quot;args&quot;: [{&quot;v&quot;: -3}, 2], &quot;expect&quot;: -1, &quot;mutate&quot;: [[0, {&quot;v&quot;: -1}]]}]</code></div>
       </article>
 
       <article class="card" id="arr_sum">
@@ -119,6 +136,22 @@ To both:
   Set tmp_4 to integer from boolean using tmp_3.
   return tmp_4.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 0], [1, 0, 0], [2, 3, 1]]</code></div>
+      </article>
+
+      <article class="card" id="bump">
+        <h3>bump</h3>
+        <div class="meta"><span class="sig">void bump(int* p)</span>
+          &nbsp;·&nbsp; 3 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 1cba8ec6f541…</div>
+        <pre>using core.
+using reverse.
+
+To bump:
+  expect p as object.
+  Set tmp_1 to p[&quot;v&quot;] plus 1.
+  Set p to set cell using p and tmp_1.
+  return 0.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[{&quot;args&quot;: [{&quot;v&quot;: 4}], &quot;expect&quot;: 0, &quot;mutate&quot;: [[0, {&quot;v&quot;: 5}]]}, {&quot;args&quot;: [{&quot;v&quot;: 0}], &quot;expect&quot;: 0, &quot;mutate&quot;: [[0, {&quot;v&quot;: 1}]]}, {&quot;args&quot;: [{&quot;v&quot;: -2}], &quot;expect&quot;: 0, &quot;mutate&quot;: [[0, {&quot;v&quot;: -1}]]}]</code></div>
       </article>
 
       <article class="card" id="check_null">
