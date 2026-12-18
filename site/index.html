@@ -49,8 +49,8 @@ footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); co
   with the ClearText core compiler, carries the original source hash it was lifted from, and
   passes a set of test vectors. Add yours with a pull request.</p>
   <div class="stats">
-    <div class="stat"><b>28</b><span>solutions</span></div>
-    <div class="stat"><b>107</b><span>verified test vectors</span></div>
+    <div class="stat"><b>29</b><span>solutions</span></div>
+    <div class="stat"><b>111</b><span>verified test vectors</span></div>
     <div class="stat"><b>0</b><span>hand edits after lift</span></div>
   </div>
 </header>
@@ -410,6 +410,38 @@ To mix:
   Set tmp_14 to wrap unsigned using tmp_13 and 32.
   return tmp_14.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 0], [1, 0, 8], [5, 6, 45]]</code></div>
+      </article>
+
+      <article class="card" id="mix_compound">
+        <h3>mix_compound</h3>
+        <div class="meta"><span class="sig">unsigned int mix(unsigned int a, unsigned int b)</span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-18 · sha256 b76beb73d8d5…</div>
+        <pre>using core.
+using reverse.
+
+To mix:
+  expect a as integer.
+  expect b as integer.
+  Set a to wrap unsigned using a and 32.
+  Set b to wrap unsigned using b and 32.
+  Set tmp_1 to bitwise xor using a and b.
+  Set tmp_2 to wrap unsigned using tmp_1 and 32.
+  Set a to tmp_2.
+  Set tmp_3 to bitwise or using a and 3.
+  Set tmp_4 to wrap unsigned using tmp_3 and 32.
+  Set a to tmp_4.
+  Set tmp_5 to shift left using a and 1.
+  Set tmp_6 to wrap unsigned using tmp_5 and 32.
+  Set a to tmp_6.
+  Set tmp_7 to shift right using b and 1.
+  Set tmp_8 to wrap unsigned using tmp_7 and 32.
+  Set b to tmp_8.
+  Set tmp_9 to a plus b.
+  Set tmp_10 to wrap unsigned using tmp_9 and 32.
+  Set a to tmp_10.
+  return a.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0, 6], [5, 6, 9], [255, 1, 510]]</code></div>
       </article>
 
       <article class="card" id="narrow">

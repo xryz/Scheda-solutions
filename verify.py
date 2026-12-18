@@ -59,7 +59,9 @@ def check_dir(d: str) -> tuple[int, int]:
     py = compile_ct(ct_path)
     ns: dict = {}
     exec(compile(py, ct_path, "exec"), ns)
-    fn = ns[name]
+    entry_path = os.path.join(d, "entry.txt")
+    fn_name = open(entry_path, encoding="utf-8").read().strip() if os.path.exists(entry_path) else name
+    fn = ns[fn_name]
     with open(os.path.join(d, "tests.json")) as fh:
         rows = json.load(fh)
     passed = failed = 0

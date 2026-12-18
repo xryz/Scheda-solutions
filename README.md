@@ -21,8 +21,9 @@ python3 verify.py        # CORE_SRC=/opt/cleartext-core/src by default
 
 - A solution is a `.ct` file that the ClearText core compiler accepts and that passes its vectors.
 - Provenance is mandatory: a `.ct` without the C it came from is unverifiable.
-- Constructs ClearText cannot express (widths, bitwise, loops other than Repeat-for-each, pointers)
-  are refused by the emitter, not approximated — a solution exists only for the expressible subset.
+- Constructs ClearText cannot express directly are represented through the `reverse` library (cells
+  for pointers, `wrap unsigned`, bitwise ops, `nil`) or refused honestly by the emitter; original
+  widths are recorded in PROVENANCE. All 29 cleartext-re examples are now in the catalogue.
 
 
 ## 2026-12-17: solutions lifted by the `.ct` CLI
@@ -37,6 +38,7 @@ pass `verify.py` (add 5/5, clamp 6/6, kind 4/4, pick 4/4).
 - `showcase.py` builds `site/index.html` from `solutions/` (self-contained, no external assets,
   no private hostnames).
 - `submissions/` holds incoming user creations; `submissions/template/` is the starting folder.
+  Object rows `{"args", "expect", "mutate"}` may assert mutated cell arguments.
 - `accept_submission.py submissions/<slug> [--apply]` validates (`<slug>.ct`, `PROVENANCE.md`,
   `tests.json`, compiles with the core compiler, runs every vector) and with `--apply` moves it
   to `solutions/<slug>/` and rebuilds the showcase. `CONTRIBUTING.md` documents the flow.

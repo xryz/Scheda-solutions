@@ -19,6 +19,7 @@
 | kind | `int kind(int x)` | examples/switch.c | 4 |
 | make_point | `struct Point make_point(int a)` | examples/structret.c | 3 |
 | mix | `uint mix(uint a, uint b)` | examples/bits.c | 4 |
+| mix_compound | `unsigned int mix(unsigned int a, unsigned int b)` | examples/compound.c | 4 |
 | narrow | `int narrow(uint a)` | examples/cast.c | 4 |
 | pick | `int pick(int x)` | examples/switchbreak.c | 4 |
 | point_sum | `int point_sum(struct Point p)` | examples/structparam.c | 3 |
@@ -32,5 +33,6 @@
 | wrapu | `uint wrapu(uint a)` | examples/wrapu.c | 3 |
 
 Each entry lives in `solutions/<name>/`: `<name>.ct`, `PROVENANCE.md`, `tests.json`.
+`entry.txt` (optional) names the ClearText function when the directory slug differs (e.g. `mix_compound` -> `mix`).
 
 Showcase: `site/index.html` (run `python3 showcase.py` to rebuild).

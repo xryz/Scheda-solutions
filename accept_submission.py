@@ -57,9 +57,11 @@ def validate(folder: str) -> tuple[str, int]:
     py = compile_ct(ct_path)
     ns: dict = {}
     exec(compile(py, ct_path, "exec"), ns)  # noqa: S102
-    fn = ns.get(slug)
+    entry_path = os.path.join(folder, "entry.txt")
+    fn_name = open(entry_path, encoding="utf-8").read().strip() if os.path.exists(entry_path) else slug
+    fn = ns.get(fn_name)
     if not callable(fn):
-        fail(f"compiled module has no function named {slug!r} (functions: {sorted(k for k, v in ns.items() if callable(v) and not k.startswith('_'))})")
+        fail(f"compiled module has no function named {fn_name!r} (functions: {sorted(k for k, v in ns.items() if callable(v) and not k.startswith('_'))})")
     passed = 0
     for row in rows:
         if isinstance(row, dict):
