@@ -14,6 +14,7 @@
 | f | `int f(int a)` | examples/initdesig.c | 3 |
 | fact | `int fact(int n)` | examples/fact.c | 4 |
 | first_over | `int first_over(int n)` | examples/break.c | 5 |
+| fnv_checksum | `fnv checksum(text: string) -> integer` | core showcase (byte/bitwise/wrap) | 4 |
 | idiv | `int idiv(int a, int b)` | examples/div.c | 4 |
 | imod | `int imod(int a, int b)` | examples/mod.c | 4 |
 | kind | `int kind(int x)` | examples/switch.c | 4 |
