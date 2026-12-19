@@ -49,8 +49,8 @@ footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); co
   with the ClearText core compiler, carries the original source hash it was lifted from, and
   passes a set of test vectors. Add yours with a pull request.</p>
   <div class="stats">
-    <div class="stat"><b>29</b><span>solutions</span></div>
-    <div class="stat"><b>111</b><span>verified test vectors</span></div>
+    <div class="stat"><b>30</b><span>solutions</span></div>
+    <div class="stat"><b>115</b><span>verified test vectors</span></div>
     <div class="stat"><b>0</b><span>hand edits after lift</span></div>
   </div>
 </header>
@@ -308,6 +308,31 @@ To first over:
     Set i to i plus 1.
   return i.</pre>
         <div class="meta" style="margin-top:10px">sample vectors <code>[[0, 0], [1, 1], [5, 5]]</code></div>
+      </article>
+
+      <article class="card" id="fnv_checksum">
+        <h3>fnv_checksum</h3>
+        <div class="meta"><span class="sig"></span>
+          &nbsp;·&nbsp; 4 test vectors
+          &nbsp;·&nbsp; 2026-12-19 </div>
+        <pre>using core.
+using stdlib.
+using reverse.
+
+# FNV-1a 32-bit checksum over the UTF-8 bytes of a string.
+To fnv checksum:
+  expect text as string.
+  Set data to bytes from text using text.
+  Set hash to 2166136261.
+  Repeat for each item in data:
+    Set numeric to integer from number using item.
+    Set value to byte value using numeric.
+    Set xored to bitwise xor using hash and value.
+    Set hash to wrap unsigned using xored and 32.
+    Set product to hash times 16777619.
+    Set hash to wrap unsigned using product and 32.
+  return hash.</pre>
+        <div class="meta" style="margin-top:10px">sample vectors <code>[[&quot;&quot;, 2166136261], [&quot;a&quot;, 3826002220], [&quot;clear text&quot;, 9404853]]</code></div>
       </article>
 
       <article class="card" id="idiv">
