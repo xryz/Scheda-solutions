@@ -14,3 +14,10 @@
 
 Rules: no hand-edited generated code without saying so in PROVENANCE; no external network or
 tracking in the showcase; user creations keep the contributor's own credit line.
+
+
+## Licence and sign-off
+
+This repository is licensed under the Apache License, Version 2.0 (see `LICENSE`). By submitting a
+pull request you agree your contribution is licensed under those terms; sign off each commit with
+`git commit -s` (Developer Certificate of Origin, https://developercertificate.org).
