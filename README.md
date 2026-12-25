@@ -23,7 +23,7 @@ python3 verify.py        # CORE_SRC=/opt/cleartext-core/src by default
 - Provenance is mandatory: a `.ct` without the C it came from is unverifiable.
 - Constructs ClearText cannot express directly are represented through the `reverse` library (cells
   for pointers, `wrap unsigned`, bitwise ops, `nil`) or refused honestly by the emitter; original
-  widths are recorded in PROVENANCE. All 29 cleartext-re examples are now in the catalogue.
+  widths are recorded in PROVENANCE. All 30 catalogued solutions pass `verify.py`; the original 29 cleartext-re examples are in the catalogue.
 
 
 ## 2026-12-17: solutions lifted by the `.ct` CLI
@@ -42,3 +42,10 @@ pass `verify.py` (add 5/5, clamp 6/6, kind 4/4, pick 4/4).
 - `accept_submission.py submissions/<slug> [--apply]` validates (`<slug>.ct`, `PROVENANCE.md`,
   `tests.json`, compiles with the core compiler, runs every vector) and with `--apply` moves it
   to `solutions/<slug>/` and rebuilds the showcase. `CONTRIBUTING.md` documents the flow.
+
+## Update 2026-12-25 — living evidence
+
+The core now has daily internal tools (`cleartext-tools`) with fixture tests, a pinned software
+environment and a runnable measurement paper. The solutions catalogue remains the verified
+reverse-engineering evidence set (30 solutions); public release is gated on those living tools
+and the compiler gaps they expose.
