@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Validate (and optionally accept) a user-submitted ClearText solution.
+"""Validate (and optionally accept) a user-submitted Scheda solution.
 
 Usage:
     python3 accept_submission.py submissions/<slug> [--apply]
 
 Checks:
   - directory contains <slug>.ct, PROVENANCE.md, tests.json
-  - <slug>.ct compiles with the ClearText core compiler
+  - <slug>.ct compiles with the Scheda core compiler
   - compiled module exposes a function named <slug>
   - every tests.json row ([args..., expected] or {"args", "expect", "mutate"}) matches
   - PROVENANCE.md records where the solution came from

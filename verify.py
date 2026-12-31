@@ -2,11 +2,11 @@
 """Verify every solution in this repository.
 
 For each solutions/<name>/:
-  - compile <name>.ct with the ClearText core compiler (`cleartext compile --stdout` -> Python)
+  - compile <name>.ct with the Scheda core compiler (`scheda compile --stdout` -> Python)
   - run every [args..., expected] row in tests.json against the compiled function
   - report pass/fail per solution and exit non-zero on any failure
 
-CORE_SRC defaults to /opt/cleartext-core/src (the ClearText core checkout).
+CORE_SRC defaults to /opt/scheda-core/src (the Scheda core checkout).
 """
 from __future__ import annotations
 
@@ -17,15 +17,15 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CORE_SRC = os.environ.get("CLEARTEXT_CORE_SRC", "/opt/cleartext-core/src")
+CORE_SRC = os.environ.get("SCHEDA_CORE_SRC", "/opt/scheda-core/src")
 
 
 def compile_ct(ct_path: str) -> str:
     env = dict(os.environ, PYTHONPATH=CORE_SRC)
-    r = subprocess.run([sys.executable, "-m", "cleartext.cli", "compile", ct_path, "--stdout"],
+    r = subprocess.run([sys.executable, "-m", "scheda.cli", "compile", ct_path, "--stdout"],
                        capture_output=True, text=True, env=env)
     if r.returncode != 0:
-        raise RuntimeError(f"cleartext compile failed: {r.stdout}{r.stderr}")
+        raise RuntimeError(f"scheda compile failed: {r.stdout}{r.stderr}")
     return r.stdout
 
 

@@ -34,6 +34,6 @@
 | wrapu | `uint wrapu(uint a)` | examples/wrapu.c | 3 |
 
 Each entry lives in `solutions/<name>/`: `<name>.ct`, `PROVENANCE.md`, `tests.json`.
-`entry.txt` (optional) names the ClearText function when the directory slug differs (e.g. `mix_compound` -> `mix`).
+`entry.txt` (optional) names the Scheda function when the directory slug differs (e.g. `mix_compound` -> `mix`).
 
 Showcase: `site/index.html` (run `python3 showcase.py` to rebuild).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static showcase site for cleartext-solutions.
+"""Build the static showcase site for scheda-solutions.
 
 Reads every solutions/<name>/ and writes site/index.html (self-contained, no
 external assets, no private host names). Run from anywhere:
@@ -118,7 +118,7 @@ def build() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClearText Solutions — readable programs with provenance</title>
+<title>Scheda Solutions — readable programs with provenance</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -126,8 +126,8 @@ def build() -> str:
 <header class="hero">
   <div class="kicker">Showcase</div>
   <h1>Readable programs,<br>checked against where they came from.</h1>
-  <p class="lede">A small catalogue of reusable ClearText (`.ct`) solutions. Every entry compiles
-  with the ClearText core compiler, carries the original source hash it was lifted from, and
+  <p class="lede">A small catalogue of reusable Scheda (`.ct`) solutions. Every entry compiles
+  with the Scheda core compiler, carries the original source hash it was lifted from, and
   passes a set of test vectors. Add yours with a pull request.</p>
   <div class="stats">
     <div class="stat"><b>{len(items)}</b><span>solutions</span></div>
@@ -155,10 +155,10 @@ provenance and tests.</p>
       pull request. The showcase page is rebuilt from the folder: no separate website to maintain.</li>
 </ol>
 
-<h2>Part of the ClearText family</h2>
+<h2>Part of the Scheda family</h2>
 <ul>
-  <li><b>ClearText core</b> — deterministic controlled-English language that compiles to readable Python.</li>
-  <li><b>cleartext-re</b> — lifts C (and a Python subset) through an IR to <code>.ct</code>, Python, C and Zig.</li>
+  <li><b>Scheda core</b> — deterministic controlled-English language that compiles to readable Python.</li>
+  <li><b>scheda-re</b> — lifts C (and a Python subset) through an IR to <code>.ct</code>, Python, C and Zig.</li>
   <li><b>Enhanced-CT</b> — a readable dialect with light punctuation (commas, inline If/Otherwise).</li>
   <li><b>translation-ct</b> — language-pair adapters over the same IR.</li>
 </ul>
